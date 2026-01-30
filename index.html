@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Very Important Question 💕</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container" id="main-container">
+    <div id="question-screen">
+      <h1 id="question-text">will you be my valentine? 💕</h1>
+
+      <div class="images">
+        <img id="cat-image" src="assets/standing-cat.jpeg" alt="Cute cat">
+      </div>
+
+      <section class="actions">
+        <button class="btn btn-yes" id="yes-btn" onclick="sayYes()">yes 💗</button>
+        <button class="btn btn-no" id="no-btn" onclick="sayNo()">no</button>
+      </section>
+    </div>
+
+    <div id="celebration-screen" class="hidden">
+      <h1>yaaaay!! 🎉💕</h1>
+      <p class="subtitle">i knew you'd say yes 😻</p>
+
+      <div class="images">
+        <img src="assets/heart-cat.jpeg" alt="Happy cat with hearts">
+      </div>
+
+      <p class="love-text">you just made me the happiest 💕</p>
+    </div>
+  </main>
+
+  <script>
+    let noCount = 0;
+    let yesScale = 1;
+    let noScale = 1;
+
+    const phrases = [
+      "are you sure? 🥺",
+      "are you fr sure??",
+      "pretty pleeeease? 🙏",
+      "i'll be sad...",
+      "last chance!! 💔",
+      "okay but consider... yes? 👉👈",
+      "my heart is breaking",
+      "please i'm begging",
+      "i'll give you treats 🍫",
+      "just click yes already"
+    ];
+
+    function sayYes() {
+      document.getElementById('question-screen').classList.add('hidden');
+      document.getElementById('celebration-screen').classList.remove('hidden');
+      document.getElementById('main-container').classList.add('celebrating');
+      document.getElementById('no-btn').classList.add('hidden');
+    }
+
+    function sayNo() {
+      const yesBtn = document.getElementById('yes-btn');
+      const noBtn = document.getElementById('no-btn');
+      const catImage = document.getElementById('cat-image');
+      const questionText = document.getElementById('question-text');
+      const container = document.getElementById('main-container');
+
+      yesScale += 0.2;
+      noScale = Math.max(0.5, noScale - 0.1);
+
+      yesBtn.style.transform = `scale(${yesScale})`;
+
+      // move no button to body and position absolutely on first click
+      if (noCount === 0) {
+        document.body.appendChild(noBtn);
+        noBtn.classList.add('floating');
+      }
+
+      // get container bounds to avoid
+      const containerRect = container.getBoundingClientRect();
+      const btnWidth = 80 * noScale;
+      const btnHeight = 40 * noScale;
+      const padding = 20;
+
+      // find a random position that doesn't overlap with container
+      let x, y;
+      let attempts = 0;
+      do {
+        x = padding + Math.random() * (window.innerWidth - btnWidth - padding * 2);
+        y = padding + Math.random() * (window.innerHeight - btnHeight - padding * 2);
+        attempts++;
+      } while (
+        attempts < 50 &&
+        x + btnWidth > containerRect.left - 20 &&
+        x < containerRect.right + 20 &&
+        y + btnHeight > containerRect.top - 20 &&
+        y < containerRect.bottom + 20
+      );
+
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+      noBtn.style.transform = `scale(${noScale})`;
+
+      if (noCount === 0) {
+        catImage.src = 'assets/laughing-cat.jpeg';
+        catImage.alt = 'Laughing cat';
+        questionText.textContent = "haha nice try 😹 will you be my valentine?";
+      } else {
+        catImage.src = 'assets/cry-cat.jpeg';
+        catImage.alt = 'Crying cat';
+        const phraseIndex = Math.min(noCount - 1, phrases.length - 1);
+        questionText.textContent = phrases[phraseIndex];
+      }
+
+      noCount++;
+    }
+  </script>
+</body>
+</html>
